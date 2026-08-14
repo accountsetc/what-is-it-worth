@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>What Is It Worth?</title>
+
+<!-- iOS "Add to Home Screen" support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Worth It?">
+<meta name="theme-color" content="#0d1117">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAWEElEQVR4nO3dW4xdV3nA8b3PnJnxxBPHduyYJCTjADGBAHESKGooUuM0SUEUqa2qQklbqKAq5YGXIhRKW5VWjaq+lYT2hRaoeKkqWgkEOECpuFRQARJFiFwocUJzIU5iHCd2ZjyXPgyd+DKe2ee69lrf76fzgMLYZx3PzPffa83Mnvr8HXsqAOLppF4AAGkIAEBQAgAQlAAABCUAAEEJAEBQAgAQlAAABCUAAEEJAEBQAgAQlAAABNWt6tRLACAFOwCAoAQAICgBAAhKAACC6la+CgwQkh0AQFACABCUAAAEJQAAQQkAQFACABCUAAAE5WZwAEHZAQAEJQAAQQkAQFACABCUAAAEJQAAQQkAQFACABCUXwgDEJQdAEBQAgAQlAAABOVmcABB2QEABCUAAEEJAEBQAgAQlAAABCUAAEEJAEBQAgAQlAAABCUAAEEJAEBQAgAQVLeu3Q0OICI7AICgBAAgKAEACEoAAIISAICgBAAgKAEACKqbegE0su/f/yz1EqA39x3489RLYBP1tt2XpF4DpzHrKZgqtIoApGfiE5YepCUAyZj7sEYJkqi3XSQA47PvS4Y+bOK+m8RgTARgTIx+6IkMjIEAjJa5DwNSgtERgFEx+mGIZGAUBGDIzH0YKSUYonrbRZemXkMh9n3pT1MvAaK476YPpV5CCQRgCMYz+h+49Y4xPAsMxRUHbx/Ds8jAgARgICMa/WY9RRpRFWSgbwLQv+FOf0OfUIYbAw3ojwD0Y1ij39CHangxkIFeCUDPBp/+5j6sa/ASaEBPBKAHA45+cx8aGrAEMtCQADQ1yPQ3+qEPg2RAA5qot+0RgE3s+2Kfo9/ch6HouwT3/ZIMbEQANtHf9Df6Yej6y4AGbEAANtLH9Df6YaT6yIAGnIsArM+FP7SWrcCwCMA6XPhD+9kKDE4AztTr9Df6IaFeM6ABp+qkXkC7mP6Ql14/B/v+pr4i2QE8r6ePDKMfWqWnrYB9wCo7gJ8x/SFrPX1W2gesqrfteWHqNaS374t/0vyNTX9orR73AX8xupVkQQB6mP5GP2SheQaCNyD6EZDpD+Vp/tna0+6/PKEDYPpDqTSgiXrbC4IeAe37gukPhevhLOjmiGdBQXcApj9E0MM+oPFMKEnEHUDD97TRD8VouBWItg8ItwMw/SGghp/R0fYB4QLQhOkP5fF5fbZYAYiWd6BXoaZEoAA4/IHgHASdIUoATH+g0oDTRQlAE6Y/ROAzfU2IADSJuY8JiKPJ53uETUD5ATD9gbNpQBUhAACsq/AAuPwHzsUmoL7g4stSr2FUrrz7g5u+jekPwTW5S8T9t/zlGFYyfoXvADZm+gOR50CxAWhy+Q/QRKnzpMwAOPwBmmsyDYpsQJkB2JTpD5wq5kwoMABFhhpIrrzZUmAANhUz9cDGAk6G0gJQXqKB9ihswpQWgE0FjDzQULT5UFQANo1ztPcu0KtNp0RJm4CiAgBAc4EC4PIfaCLOrCgnACXty4A2K2badKq6KuSxoThJBwa3+cRIPvGG8ShkB3DlwUKCDGShjJlTSAAA6FWIADj/AXoVYW500p9CDfwoYy8G5OXKgx9MPv0GfJS/A4iQcWAUip8e2QfgyoN/nHoJQFC5z5/sAwBAfwoPQPE7OGCkyp4hhQcAgHPJOwC5H8ABuct6CuUdgI2VvXcDxqPgSdKt6tRLAMhatlM04x3AlZ/PeOcFFCPfWZRxAAAYRLEBKPjYDhizUudJsQEAYGMCABBUrgHI96suQHkynUi5BmBjpR7YAakUOVXKDAAAm+pm/DMMAC2S3yy1AwAISgAAghIAgKA6qX8pcT+PKz//gdT/bgCnufLzH0g+G3t9FLgDKPK7tYDkypstBQYAgCYEACAoAQAISgAAghIAgKAEACAoAQAISgAAghIAgKAEACAoAQAIqlvX+f0SA4AWym6c2gEABCUAAEEJAEBQAgAQlAAABCUAAEEJAEBQAgAQlAAABCUAAEEJAEBQAgAQVLfK7OZFAG2V2zi1AwAISgAAghIAgKC6+Z1aAbRUZuPUDgAgKAEACKqbegHQFhMXzk7u2T6xY+vEzq0TO2Yndm6d2LF14oLz6i2T9eREPdWtJ7tr/6NaWVlZWq6WlleWllcWl1fmF5ZPnFw5sbB8YmHl+MLS0yeWjh5ffvr40k+PLx09vnT46cXDx5aPz6d+iXAaASCoiQtmpl60Z3Ju19Tc7sm5XVNzuzqzW3r483VddyaqyYn/P/Sd2fRPLB+fX3ri2OJPjp58+MjJh586+fBTJx8+sviTo9XKSl+vAAYlAATS2Tq95VWXz1wzt2X/3qm9u8f8FbvOedOdy6cnL98185rn/+PK/OLCg4cXDh1e+NHjJw8dnr//seVnnhvrsghMAChf96JtsweuPu91L51+yQuqTru+T6Oe7k7vu3h638Vr/+XkI0fm73lk/t5H5u99dOH+R1cWlxMuj7IJAMXqbJ3e+vqrZm96xZZXXp7Rt+dNXrJj8pIdsweurqpqZX7xuR88/Nx/P/Tc9x6av+eRlYXF1KujKAJAgboXb9/+lhtmD1xdT+X9EV5Pd2f2z83sn6uq6ug/f+Opj3459YooipvBUZTJF+7c/tYbZg+8om1HPYSQ2wdd3tdHsGZi5+zOdx2YvfHlVZ3bZyEkIgCU4Pxfvmbnuw709n2cEJ4AkLfuxdt3vfcNM9fuTb0QyI8AkLGtr79q9/veVE9Ppl4IZEkAyNX23/z5He/4xey+7AbtIQDkp+52dr33DbO3vCr1QiBvAkBm6u7Eng/9xsz1V6ReCGTPL4QhK3W164/eZPrTVpmNU78PgJzs/P2bZm98eepVQCEEgGxc8OuvveDXfi71KqAcAkAepl926c533ph6FVAU9wIiA/X05O73vcntfWi73D5C7QDIwM533jh56c7Uq4DSCABtN3Pt3m2/cn3qVUCBBIB2q+ud7745u501ZEEAaLXZG18+Nbcr9SqgTAJAe9UTne23/ULqVUCxBID2mr3llb72C6MjALRVXW9/6+tSLwJKJgC01Mx1e7t7Lki9CiiZANBS5996TeolQOHcDpo26sxuOe+GfalXsb6lp56Zv/+xhfsfO/nwU4tPHFs6fGz5+PzKwuLy/Mm606knJ+qpbj050Tl/y8T2rRM7Zye2b+1etG3ysgsnL7uwu3ubb2mlPQSANpo9cHU9OZF6FadZ+J+fPPuVHxz/xg8XDh0+19usLC+tLC5VJxaqqqqeOFZVZ75lPd2d2nvR9Msumb7q0i1XXdK9ePsolwybEADaaPamV6RewvOe/dq9T3/qv577/v8O/letzC/O3/vI/L2PVNW3qqrq7jp/5jUvmnnNi2f27+1snR7874eedOvajpR26Zw/M/3Si1OvoqqqauGHjz35kS8MZfSva/GJY8c+991jn/tuPdHZsn9u9sDV592wr3OeEuQqu3FqB0DrzFw7VyX/RFqpjn7qm0f+4T9WFpfH8WxLyye+/cCJbz9QT3XPe+1Lzn/j/plrr/DVAkZNAGidmesS/8bHlaXlJ/7mM898+fsJnnph8dmv3vPsV++ZvOzCbW++fvbmV3Zmpsa/DILwbaC0TuIALK8c/qt/SzL9T3Xyx08+edfdP/6tO4984ivLzzyXdjGUyg6Adpm8dGfan/966qNffvZr9yZcwKmWj8//9JNff/pfv7XtV1+9cnIp9XIojQDQLtNXXZLw2Y//531H/+WbCRewrtUMpF4FBXIERLtMveiiVE+9fGLhiTsPpnp2GD8BoF2m9u5O9dQ//eTXl558JtWzw/gJAO0ydUWaHcDysRPHPvOdJE8NqQgALdLZNjNx4WySp376099ZXr2FA4QhALRIwvOfZ+7+XqqnhlQEgBaZvGRHkuedv+/Rk48eSfLUkJAA0CITO9Oc/xz/elu+8R/Gqet+I7RHqi8AnPjuQ0mel9LkNk7tAGiRboodwMr8yYX7Hx3/80JyAkCLJDkCWvjR4+O55Se0jQDQImkC8OMnx/+k0Abd/E6tKNfEjq3jf9KTDwkAw5LZOLUDoDXqOsnvAV58/Oj4nxTaQABoi3oqzb1pl448m+R5ITkBoC0EAMZMAGiLJOc/VVX5fVuEJQC0RaodgN+0RVgCQFvUU2l2AAJAWAJAW9TdNAGoFgWAoASA1qgz+x5qyJ2bwQEMSW7j1A4AICgBAAhKAACCEgCAoAQAICgBAAhKAACC8gthAIYls3FqBwAQlAAABCUAAEEJAEBQbgYHMCS5jVM7AICgBAAgKAEACCrNr+GmSPVUd++n35d6FT3b+9n3J3neh97yt0tHnk3y1LDKDgAgKAEACEoAAIISAICgBAAgKAEACEoAAILq1nVud68AaKXsxqkdAEBQAgAQlAAABCUAAEEJAEBQAgAQlAAABCUAAEEJAEBQAgAQlAAABCUAAEF1q8xuXgTQVrmNUzsAgKAEACAoAQAIqpt6AZRjZWHxgVvv6PuPT714z6Uf+b0hrqehQ2/865Wl5fE/LyTXze/LFgAtldk4dQQEEJQAAAQlAABBCQBAUAIAEJQAAAQlAABBuRkcwJDkNk7tAACCEgCAoAQAICgBAAhKAACCEgCAoAQAICgBAAjKL4QBGJbMxqkdAEBQAgAQlAAABOVmcABDkts4tQMACEoAAIISAICgBAAgKAEACEoAAIISAICgBAAgKAEACEoAAIISAICgBAAgqG5d53b7Ilrmwvfcsu3N16deRf/2fvb9qZfQ1MKPHn/43R9NvQrOKbtxagcAEJQAAAQlAABBCQBAUAIAEJQAAAQlAABBCQBAUAIAEJQAAAQlAABBdavM7l0B0Fa5jVM7AICgBAAgKAEACEoAAILq5vdlC4CWymyc2gEABCUAAEEJAEBQAgA0csXB24fyNrSHAACbW53sVxy8/Vwjfu3/0oCMCADQm7NHvKGfKQEANrHuxN9gT6AHuehUdZXfAxiXDaZ5f/9XyZLPxh4fdgAAQQkAcE6DXMgH3QRkRQCA9Q0+wTWg5bqpF0D2nrzr7ifvujv1KoCe2QEA6xjWxbtNQJsJAHCm4U5tDWgtAQAISgCA04zigt0moJ066X8UwU+CQWuMblLHaEDy2djbww4AICgBAH5m1BfpMTYBOREAoKr6ms4P3HrHGJ6F0XEzOKAfq9O/jwaULPls7PFhBwCM9cLcJqA9BACiG/Dwx0FQvgQA6M3ZE99BUKYEAEJLdTFuE9AGAgBxDfE7fxwE5UgAgKY2nvIOgrIjABBUGy7A27CGyAQAIhrRj305CMqLAACbaz7ZHQRlRAAgnLZddLdtPXEIAMQyhnv+OAjKhQAAG+nvSMdBUBa6de3mahBFmy+0rzh4e+7ZyG6c2gFAFOO54fMgf7bNfSqSAADrG/x6PPcr+uIJAISQy8V1LussgwBA+cZ8+DPg36MBYyMAwJmGe3TjIKi1BAAKl+MFdY5rzpEAQMkSHv4M+HdqwBgIAPC80R3XOAhqIQGAYuV+EZ37+ttPAKBMLTn8GfDv14CREgCgqsZ1ROMgqFUKDIBLBijps6A9r6U9KxmWTlVX2T0Ove3Dqf/doL1aePgz4HNlMXkPve3DyWdjr48CdwBAT8Z/LOMgqCUEAIqSxcVyH0p9XWkJAJSj5Yc/Az6vBgxdJ/0pVJ8PYFBpj2KKOwhKPhV7ftgBQCEiXCBHeI3jVGYAfJQQTUaHPwOuIdVnd5FTJdcAHHrbnamXABlrw/Rf1Z6VDCLTiZRrAIA1RV6cbiDa6x0dAYC8ZXr4c6qMDoIKU2wAfHzAuto2/Ve1c1VrSp0nxQYAIih1MDUR+bUPS5b3Alp9HLoty6+6wLAUcPhzqnwPgg7ddmfyedjfww4Aomjz9F/V/hUWpuQAtOTqAEbBh/eqMfw7FPxPnXcAnAIRU2GHP6fK7iAo6ymUdwCAJnKZ/qvyWm3WCg9AwXs3wvJRfbbR/ZuU/a9deACgPA/cekdP18g5XlD3+gJzfI1tkH0Asj6Ag741HHn5TsYsXmDu8yf7AGyq7B0ckQW/8h3Dyy9+euT7C2Gefxy67a7U/4yQzAZDMPc8tPylHbrtruTTb8BH+TuAKkDGCW7da+E2jMjBrfu6xvPSIsyNEAGACMqY+BuL8BrHqZAAOAWC6pSr45IG5doratWLKmPm1Lv2vyr1GoZj7z+9Z+M3aNVHD9Bmm57/HPrtEgJQyA6gKuX9AbRfMdOmnABsKsKXdIDBxZkVgQIAwKmKCsCm+7I4YQf6E+T0f1VRAWhCA4BziTYfSgtASXEG2qawCVNaAJqIFnmgiYCTocAAFJZooCXKmy0FBqCJgKkHNhBzJpQZgCahjvn+Bs7WZBqUd/lflRqAqtD3FpBEqfOk2AA0YRMARJ4D9e5rr0m9hhGa+8Qfbvo2bhIHYTWZ/g/+zkfGsJIkCt8BNHnPRe4/RBZ8+lfFBwCAcyk/ADYBwNlc/lcRAlBpAHA6039ViAA0pAEQgc/0NVEC0DDmPjKgbA0/xyNc/ldxAlBpAIRn+p8hUACqSO9XoD+hpkSsADRkEwDl8Xl9tnABcBAEATn8WVfht4I4lya3iFjlRhGQteYXc9GmfxVwB7Cq+XvaVgDyZfpvrN59XcQdwKq5j9sHQLF6mP6/G3H6V2F3AKuav9ftAyAvpn8ToQNQaQCUyPRvKPQR0JrmZ0GV4yBosZ4u1IJP/6qq6t3X7U+9hlaY+/i7m7+xBkAL9Tj9/250K8lF9COgNT19NDgOgrYx/ftgB3CanvYBla0AtECvF2Sm/xo7gNP0+pFhKwBpmf6DsANYR6/7gMpWAMauj8sv0/8MArC+PhpQyQCMRX87b9P/bAKwEVsBaBsX/kMkAJuwFYCWcOE/dAKwuf4aUMkADEnf321h+m+s3n39/tRryMPcx/rMQKUE0JdBvsvuwbcb/ZsTgB4M0oBKBqCxAb/B2vRvSAB6NmAGKiWAcxj8B2uM/p4IQD8Gb8AqJYBqeD9Qafr3SgD6N6wMrBIDQhnuT9Eb/f0RgIEMtwFrxIAijejWKaZ/3wRgCEaUgTOoAhkZz22yjP4BCcDQjCcDQGX0D0m9+/prU6+hKHMf+4PUS4CSPfj2v0+9hHIIwKgoAQyRuT8KAjBaMgADMvpHRwDGRAmgJ+b+GNS7Xy0A4zP3jzIAm3jwHUb/mAhAMmIAawz9JAQgPSUgLHM/LQFoHT2gYCZ+qwhAHlSB7Jj17ScAAEF1Ui8AgDQEACAoAQAISgAAghIAgKAEACAoAQAIqlvXdeo1AJCAHQBAUAIAEJQAAAQlAABBCQBAUAIAEJQAAAQlAABBCQBAUAIAEJQAAAQlAABBdSv3ggMIyQ4AICgBAAhKAACC6la+CAAQkh0AQFACABCUAAAEJQAAQQkAQFACABCUAAAEJQAAQbkZHEBQdgAAQQkAQFACABCUAAAEJQAAQQkAQFACABCUXwgDEJQdAEBQAgAQlAAABCUAAEG5GRxAUHYAAEEJAEBQAgAQlAAABCUAAEEJAEBQAgAQlAAABCUAAEEJAEBQAgAQ1P8BjB9OtOySwG0AAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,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">
+
+<style>
+  :root{
+    --bg:#0d1117;
+    --card:#131a20;
+    --card-2:#161e26;
+    --border:#22303a;
+    --text:#eef2f5;
+    --muted:#8b98a5;
+    --accent:#34d399;
+    --accent-dim:#1f8f6b;
+    --danger:#f87171;
+    --radius:20px;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    display:flex;
+    justify-content:center;
+    overscroll-behavior:none;
+  }
+  #app{
+    width:100%;
+    max-width:480px;
+    min-height:100vh;
+    padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 24px);
+    display:flex;
+    flex-direction:column;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  header .title{
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:-0.3px;
+  }
+  header .title span{ color:var(--accent); }
+  .icon-btn{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--muted);
+    font-size:18px;
+    cursor:pointer;
+  }
+  .icon-btn:active{ background:var(--card-2); }
+
+  .screen{ display:none; flex:1; flex-direction:column; }
+  .screen.active{ display:flex; }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+  }
+
+  .banner{
+    background:#2a2210;
+    border:1px solid #4a3a12;
+    color:#f2c94c;
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:13.5px;
+    line-height:1.4;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+  }
+  .banner b{ color:#ffd968; }
+
+  label{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  input[type=text], input[type=number], input[type=date]{
+    width:100%;
+    background:var(--card-2);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:12px;
+    padding:14px;
+    font-size:16px;
+    outline:none;
+    font-family:inherit;
+  }
+  input:focus{ border-color:var(--accent); }
+
+  .price-row{
+    position:relative;
+    margin-top:4px;
+  }
+  .price-row .currency{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--muted);
+    font-size:22px;
+    font-weight:600;
+    pointer-events:none;
+  }
+  .price-row input{
+    font-size:26px;
+    font-weight:700;
+    padding:16px 14px 16px 34px;
+    text-align:left;
+  }
+
+  .chips{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    background:var(--card-2);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .chip:active{ background:var(--accent-dim); border-color:var(--accent-dim); }
+
+  .field{ margin-bottom:16px; }
+
+  .btn{
+    width:100%;
+    border:none;
+    border-radius:14px;
+    padding:16px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .btn-primary{ background:var(--accent); color:#08251b; }
+  .btn-primary:active{ background:var(--accent-dim); }
+  .btn-secondary{ background:var(--card-2); color:var(--text); border:1px solid var(--border); }
+  .btn-secondary:active{ background:var(--border); }
+  .btn-ghost{ background:transparent; color:var(--muted); }
+
+  .mt8{ margin-top:8px; } .mt12{ margin-top:12px; } .mt16{ margin-top:16px; } .mt24{ margin-top:24px; }
+
+  #result{
+    display:none;
+    margin-top:20px;
+    text-align:center;
+  }
+  #result.active{ display:block; }
+  #result .eyebrow{
+    font-size:13px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    font-weight:700;
+  }
+  #result .future-value{
+    font-size:52px;
+    font-weight:800;
+    color:var(--accent);
+    letter-spacing:-1px;
+    margin:6px 0 4px;
+  }
+  #result .sub{
+    color:var(--muted);
+    font-size:14.5px;
+    line-height:1.5;
+  }
+  #result .multiplier-pill{
+    display:inline-block;
+    margin-top:14px;
+    background:rgba(52,211,153,0.12);
+    color:var(--accent);
+    border:1px solid rgba(52,211,153,0.35);
+    padding:8px 16px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14.5px;
+  }
+  .divider{ height:1px; background:var(--border); margin:20px 0; }
+
+  .settings-title{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .settings-sub{
+    color:var(--muted);
+    font-size:13.5px;
+    margin-bottom:20px;
+    line-height:1.5;
+  }
+  .helper{ color:var(--muted); font-size:12.5px; margin-top:6px; line-height:1.4; }
+
+  footer{
+    margin-top:auto;
+    padding-top:20px;
+    text-align:center;
+  }
+  footer p{
+    color:var(--muted);
+    font-size:11.5px;
+    line-height:1.5;
+    margin:0;
+  }
+
+  .tip{
+    display:none;
+    background:var(--card);
+    border:1px dashed var(--border);
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:16px;
+    line-height:1.5;
+  }
+  .tip.show{ display:block; }
+  .tip b{ color:var(--text); }
+  .tip .close-tip{
+    float:right;
+    color:var(--muted);
+    cursor:pointer;
+    font-size:14px;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== CALCULATOR SCREEN ===== -->
+  <div class="screen active" id="calc-screen">
+    <header>
+      <div class="title">What Is It <span>Worth?</span></div>
+      <div class="icon-btn" id="open-settings" aria-label="Settings">⚙</div>
+    </header>
+
+    <div id="setup-banner" class="banner" style="display:none;">
+      ⚠️ <div><b>Set up your details</b> first so I can calculate this properly — tap here.</div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label for="item-name">What are you thinking of buying? <span style="font-weight:400;">(optional)</span></label>
+        <input type="text" id="item-name" placeholder="e.g. New shoes" maxlength="40">
+      </div>
+
+      <div class="field">
+        <label for="price">How much does it cost?</label>
+        <div class="price-row">
+          <span class="currency">£</span>
+          <input type="number" id="price" inputmode="decimal" placeholder="0" min="0" step="0.01">
+        </div>
+        <div class="chips">
+          <div class="chip" data-amt="10">£10</div>
+          <div class="chip" data-amt="25">£25</div>
+          <div class="chip" data-amt="50">£50</div>
+          <div class="chip" data-amt="100">£100</div>
+          <div class="chip" data-amt="200">£200</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="calc-btn">See the real cost</button>
+    </div>
+
+    <div id="result">
+      <div class="eyebrow">By the time you retire, this could be worth</div>
+      <div class="future-value" id="fv-amount">£0</div>
+      <div class="sub" id="fv-sub"></div>
+      <div class="multiplier-pill" id="fv-multiplier"></div>
+
+      <div class="divider"></div>
+      <button class="btn btn-secondary" id="reset-btn">Try another amount</button>
+    </div>
+
+    <div class="tip" id="install-tip">
+      <span class="close-tip" id="close-tip">✕</span>
+      📱 <b>Tip:</b> tap the Share icon in Safari, then choose <b>"Add to Home Screen"</b> to install this as an app on your phone.
+    </div>
+
+    <footer>
+      <p>Illustrative only, not financial advice. Assumes a constant annual return with no volatility, fees or tax — real investments don't grow in a straight line.</p>
+    </footer>
+  </div>
+
+  <!-- ===== SETTINGS SCREEN ===== -->
+  <div class="screen" id="settings-screen">
+    <header>
+      <div class="icon-btn" id="close-settings" aria-label="Back">←</div>
+      <div class="title">Settings</div>
+      <div style="width:40px;"></div>
+    </header>
+
+    <div class="card">
+      <div class="settings-title">Your numbers</div>
+      <div class="settings-sub">This stays on your phone only — nothing is sent anywhere.</div>
+
+      <div class="field">
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob">
+      </div>
+
+      <div class="field">
+        <label for="retire-age">Expected retirement age</label>
+        <input type="number" id="retire-age" inputmode="numeric" placeholder="e.g. 65" min="18" max="100">
+      </div>
+
+      <div class="field">
+        <label for="rate">Expected annual return (%)</label>
+        <input type="number" id="rate" inputmode="decimal" placeholder="e.g. 7" min="-20" max="30" step="0.1">
+        <div class="helper">This is the average yearly growth you're assuming for invested money (e.g. a stocks &amp; shares ISA or pension). Diversified stock market portfolios have historically returned roughly 5–10% a year before inflation — but returns aren't guaranteed and vary a lot year to year. Pick a number you find realistic.</div>
+      </div>
+
+      <button class="btn btn-primary" id="save-settings-btn">Save</button>
+      <div id="settings-error" style="color:var(--danger); font-size:13px; margin-top:10px; display:none;"></div>
+    </div>
+
+    <footer>
+      <p>You can change these any time — every calculation uses your latest settings.</p>
+    </footer>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SETTINGS_KEY = "wiiw_settings_v1";
+  var LAST_INPUT_KEY = "wiiw_last_input_v1";
+
+  var calcScreen = document.getElementById("calc-screen");
+  var settingsScreen = document.getElementById("settings-screen");
+  var setupBanner = document.getElementById("setup-banner");
+  var resultEl = document.getElementById("result");
+  var installTip = document.getElementById("install-tip");
+
+  function getSettings(){
+    try{
+      var raw = localStorage.getItem(SETTINGS_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+
+  function saveSettings(s){
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+  }
+
+  function settingsComplete(s){
+    return !!(s && s.dob && s.retireAge && s.rate !== undefined && s.rate !== null && s.rate !== "");
+  }
+
+  function showScreen(which){
+    calcScreen.classList.remove("active");
+    settingsScreen.classList.remove("active");
+    which.classList.add("active");
+    window.scrollTo(0,0);
+  }
+
+  function openSettings(){
+    var s = getSettings() || {};
+    document.getElementById("dob").value = s.dob || "";
+    document.getElementById("retire-age").value = s.retireAge || "";
+    document.getElementById("rate").value = (s.rate !== undefined && s.rate !== null) ? s.rate : "";
+    document.getElementById("settings-error").style.display = "none";
+    showScreen(settingsScreen);
+  }
+
+  document.getElementById("open-settings").addEventListener("click", openSettings);
+  document.getElementById("close-settings").addEventListener("click", function(){
+    showScreen(calcScreen);
+    refreshBanner();
+  });
+  setupBanner.addEventListener("click", openSettings);
+
+  document.getElementById("save-settings-btn").addEventListener("click", function(){
+    var dob = document.getElementById("dob").value;
+    var retireAge = parseFloat(document.getElementById("retire-age").value);
+    var rate = parseFloat(document.getElementById("rate").value);
+    var err = document.getElementById("settings-error");
+
+    if(!dob){ err.textContent = "Please enter your date of birth."; err.style.display = "block"; return; }
+    if(!retireAge || retireAge <= 0){ err.textContent = "Please enter a valid retirement age."; err.style.display = "block"; return; }
+    if(isNaN(rate)){ err.textContent = "Please enter an expected annual return."; err.style.display = "block"; return; }
+
+    var ageNow = getAgeYears(dob);
+    if(retireAge <= ageNow){
+      err.textContent = "Retirement age should be older than your current age (" + ageNow.toFixed(1) + ").";
+      err.style.display = "block";
+      return;
+    }
+
+    saveSettings({ dob: dob, retireAge: retireAge, rate: rate });
+    showScreen(calcScreen);
+    refreshBanner();
+  });
+
+  function getAgeYears(dobStr){
+    var dob = new Date(dobStr);
+    var now = new Date();
+    var ms = now - dob;
+    return ms / (1000 * 60 * 60 * 24 * 365.25);
+  }
+
+  function yearsToRetirement(s){
+    var ageNow = getAgeYears(s.dob);
+    return Math.max(0, s.retireAge - ageNow);
+  }
+
+  function formatGBP(n){
+    var neg = n < 0;
+    n = Math.abs(n);
+    var str = n.toLocaleString("en-GB", { maximumFractionDigits: 0 });
+    return (neg ? "-£" : "£") + str;
+  }
+
+  function refreshBanner(){
+    var s = getSettings();
+    setupBanner.style.display = settingsComplete(s) ? "none" : "flex";
+  }
+
+  // quick amount chips
+  var chips = document.querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++){
+    chips[i].addEventListener("click", function(){
+      document.getElementById("price").value = this.getAttribute("data-amt");
+    });
+  }
+
+  function animateCount(el, to, prefix){
+    var duration = 900;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var val = to * eased;
+      el.textContent = prefix + Math.round(val).toLocaleString("en-GB");
+      if(progress < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + Math.round(to).toLocaleString("en-GB");
+    }
+    requestAnimationFrame(step);
+  }
+
+  document.getElementById("calc-btn").addEventListener("click", function(){
+    var s = getSettings();
+    if(!settingsComplete(s)){
+      openSettings();
+      return;
+    }
+
+    var priceInput = document.getElementById("price");
+    var amount = parseFloat(priceInput.value);
+    if(!amount || amount <= 0){
+      priceInput.focus();
+      priceInput.style.borderColor = "#f87171";
+      setTimeout(function(){ priceInput.style.borderColor = ""; }, 900);
+      return;
+    }
+
+    localStorage.setItem(LAST_INPUT_KEY, JSON.stringify({
+      name: document.getElementById("item-name").value,
+      amount: amount
+    }));
+
+    var years = yearsToRetirement(s);
+    var rate = s.rate / 100;
+    var fv = amount * Math.pow(1 + rate, years);
+    var multiplier = amount > 0 ? fv / amount : 0;
+
+    var name = document.getElementById("item-name").value.trim();
+    var ageNow = getAgeYears(s.dob);
+    var retireYear = new Date().getFullYear() + Math.round(years);
+
+    var eyebrow = document.querySelector("#result .eyebrow");
+    eyebrow.textContent = name
+      ? "“" + name + "” could be worth"
+      : "By the time you retire, this could be worth";
+
+    var subText = "That " + formatGBP(amount) + " invested today, growing at " +
+      s.rate + "%/year for about " + Math.round(years) + " years " +
+      "(until roughly age " + s.retireAge + ", around " + retireYear + ").";
+    document.getElementById("fv-sub").textContent = subText;
+
+    document.getElementById("fv-multiplier").textContent =
+      multiplier >= 1.05
+        ? "That's " + multiplier.toFixed(1) + "× the money"
+        : "Not much growth over this timeframe";
+
+    resultEl.classList.add("active");
+    animateCount(document.getElementById("fv-amount"), fv, "£");
+
+    resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function(){
+    resultEl.classList.remove("active");
+    document.getElementById("price").focus();
+  });
+
+  // Install tip: show once per device unless dismissed, only if not already "installed"
+  var isStandalone = window.navigator.standalone === true ||
+    window.matchMedia("(display-mode: standalone)").matches;
+  if(!isStandalone && !localStorage.getItem("wiiw_tip_dismissed")){
+    installTip.classList.add("show");
+  }
+  document.getElementById("close-tip").addEventListener("click", function(){
+    installTip.classList.remove("show");
+    localStorage.setItem("wiiw_tip_dismissed", "1");
+  });
+
+  // restore last typed item/amount for convenience
+  try{
+    var last = JSON.parse(localStorage.getItem(LAST_INPUT_KEY) || "null");
+    if(last){
+      if(last.name) document.getElementById("item-name").value = last.name;
+      if(last.amount) document.getElementById("price").value = last.amount;
+    }
+  }catch(e){}
+
+  refreshBanner();
+
+  // If settings are missing entirely on first-ever open, guide straight there
+  if(!getSettings()){
+    // small delay so the calculator screen is visible for a beat first
+    setTimeout(openSettings, 300);
+  }
+})();
+</script>
+</body>
+</html>
